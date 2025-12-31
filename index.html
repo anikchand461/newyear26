@@ -1,0 +1,1472 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy New Year 2026 - Dev Edition</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Poppins:wght@300;400;600;700&display=swap");
+
+      :root {
+        --bg-primary: #0d1117;
+        --bg-secondary: #161b22;
+        --bg-tertiary: #1f2937;
+        --accent-cyan: #00d9ff;
+        --accent-magenta: #ff00ff;
+        --accent-lime: #7fff00;
+        --accent-purple: #bd93f9;
+        --text-primary: #e6edf3;
+        --text-secondary: #8b949e;
+        --border: #30363d;
+        --glow-cyan: 0 0 20px rgba(0, 217, 255, 0.5);
+        --glow-magenta: 0 0 20px rgba(255, 0, 255, 0.5);
+        --glow-lime: 0 0 20px rgba(127, 255, 0, 0.5);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: var(--bg-primary);
+        color: var(--text-primary);
+        overflow-x: hidden;
+        line-height: 1.6;
+      }
+
+      /* Animated Background */
+      .background-grid {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image:
+          linear-gradient(rgba(0, 217, 255, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 217, 255, 0.05) 1px, transparent 1px);
+        background-size: 50px 50px;
+        z-index: -1;
+        animation: gridMove 20s linear infinite;
+      }
+
+      @keyframes gridMove {
+        0% {
+          transform: translate(0, 0);
+        }
+        100% {
+          transform: translate(50px, 50px);
+        }
+      }
+
+      /* Hero Section */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-title {
+        font-family: "JetBrains Mono", monospace;
+        font-size: clamp(2.5rem, 8vw, 5rem);
+        font-weight: 700;
+        background: linear-gradient(
+          135deg,
+          var(--accent-cyan),
+          var(--accent-magenta),
+          var(--accent-lime)
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-align: center;
+        margin-bottom: 1rem;
+        animation: titleGlow 3s ease-in-out infinite alternate;
+      }
+
+      @keyframes titleGlow {
+        0% {
+          filter: drop-shadow(0 0 10px rgba(0, 217, 255, 0.7));
+        }
+        100% {
+          filter: drop-shadow(0 0 30px rgba(255, 0, 255, 0.7));
+        }
+      }
+
+      .hero-subtitle {
+        font-family: "JetBrains Mono", monospace;
+        font-size: clamp(1rem, 3vw, 1.5rem);
+        color: var(--text-secondary);
+        margin-bottom: 3rem;
+        text-align: center;
+      }
+
+      .version-badge {
+        display: inline-block;
+        padding: 0.5rem 1.5rem;
+        background: var(--bg-secondary);
+        border: 2px solid var(--accent-cyan);
+        border-radius: 25px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.9rem;
+        color: var(--accent-cyan);
+        box-shadow: var(--glow-cyan);
+        margin-bottom: 3rem;
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.05);
+          opacity: 0.8;
+        }
+      }
+
+      /* Terminal Section */
+      .terminal-container {
+        width: 90%;
+        max-width: 800px;
+        background: var(--bg-secondary);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow:
+          0 20px 60px rgba(0, 0, 0, 0.5),
+          0 0 40px rgba(0, 217, 255, 0.3);
+        margin-bottom: 3rem;
+        animation: slideUp 1s ease-out;
+        transform-style: preserve-3d;
+        transition: all 0.3s ease;
+      }
+
+      .terminal-container:hover {
+        transform: translateY(-5px) rotateX(2deg);
+        box-shadow:
+          0 30px 80px rgba(0, 0, 0, 0.6),
+          0 0 60px rgba(0, 217, 255, 0.5);
+      }
+
+      @keyframes slideUp {
+        from {
+          transform: translateY(50px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .terminal-header {
+        background: var(--bg-tertiary);
+        padding: 0.75rem 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .terminal-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+      }
+
+      .dot-red {
+        background: #ff5f56;
+      }
+      .dot-yellow {
+        background: #ffbd2e;
+      }
+      .dot-green {
+        background: #27c93f;
+      }
+
+      .terminal-title {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+        margin-left: auto;
+      }
+
+      .terminal-body {
+        padding: 1.5rem;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.95rem;
+        min-height: 200px;
+        position: relative;
+      }
+
+      .terminal-line {
+        margin-bottom: 0.5rem;
+        opacity: 0;
+        animation: fadeIn 0.5s ease-in forwards;
+      }
+
+      @keyframes fadeIn {
+        to {
+          opacity: 1;
+        }
+      }
+
+      .terminal-prompt {
+        color: var(--accent-lime);
+      }
+
+      .terminal-comment {
+        color: var(--text-secondary);
+      }
+
+      .terminal-string {
+        color: var(--accent-magenta);
+      }
+
+      .terminal-cursor {
+        display: inline-block;
+        width: 10px;
+        height: 18px;
+        background: var(--accent-cyan);
+        animation: blink 1s step-end infinite;
+        vertical-align: text-bottom;
+      }
+
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+
+      /* Run Button */
+      .run-button {
+        margin: 0 auto;
+        display: block;
+        padding: 1rem 3rem;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--bg-primary);
+        background: linear-gradient(
+          135deg,
+          var(--accent-cyan),
+          var(--accent-lime)
+        );
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 30px rgba(0, 217, 255, 0.3);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .run-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(0, 217, 255, 0.5);
+      }
+
+      .run-button:active {
+        transform: translateY(-1px);
+      }
+
+      .run-button::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.3);
+        transform: translate(-50%, -50%);
+        transition:
+          width 0.6s,
+          height 0.6s;
+      }
+
+      .run-button:active::before {
+        width: 300px;
+        height: 300px;
+      }
+
+      /* Canvas */
+      #fireworks-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 9999;
+        display: none;
+      }
+
+      /* Section Styling */
+      section {
+        padding: 4rem 2rem;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .section-title {
+        font-family: "JetBrains Mono", monospace;
+        font-size: clamp(2rem, 5vw, 3rem);
+        color: var(--accent-cyan);
+        margin-bottom: 3rem;
+        text-align: center;
+        position: relative;
+        display: inline-block;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          var(--accent-cyan),
+          var(--accent-magenta)
+        );
+      }
+
+      /* Tech Ecosystem Grid */
+      .tech-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+        perspective: 1000px;
+      }
+
+      .tech-item {
+        background: var(--bg-secondary);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 2rem 1rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        cursor: pointer;
+        transform-style: preserve-3d;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      .tech-item:hover {
+        transform: translateY(-15px) rotateX(10deg) rotateY(5deg) scale(1.05);
+        border-color: var(--accent-cyan);
+        box-shadow:
+          0 20px 40px rgba(0, 217, 255, 0.4),
+          0 0 30px rgba(0, 217, 255, 0.2);
+      }
+
+      .tech-item i {
+        font-size: 3rem;
+      }
+
+      .tech-item svg {
+        width: 48px;
+        height: 48px;
+        transition: all 0.3s ease;
+      }
+
+      .tech-item span {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+      }
+
+      /* Color variations for icons without embedded colors */
+      .tech-item[data-tech="codeforces"] svg {
+        color: var(--accent-cyan);
+      }
+      .tech-item[data-tech="leetcode"] svg {
+        color: var(--accent-magenta);
+      }
+      .tech-item[data-tech="hackerrank"] svg {
+        color: var(--accent-lime);
+      }
+      .tech-item[data-tech="kaggle"] svg {
+        color: #20beff;
+      }
+      .tech-item[data-tech="pytorch"] svg {
+        color: #ee4c2c;
+      }
+      .tech-item[data-tech="tensorflow"] svg {
+        color: #ff6f00;
+      }
+      .tech-item[data-tech="pandas"] svg {
+        color: #150458;
+      }
+      .tech-item[data-tech="aws"] svg {
+        color: #ff9900;
+      }
+      .tech-item[data-tech="docker"] svg {
+        color: #2496ed;
+      }
+      .tech-item[data-tech="kubernetes"] svg {
+        color: #326ce5;
+      }
+      .tech-item[data-tech="github"] svg {
+        color: var(--text-primary);
+      }
+
+      .tech-item:hover svg {
+        transform: scale(1.1);
+        filter: drop-shadow(0 0 10px currentColor);
+      }
+
+      /* GitHub Contribution Graph */
+      .contribution-graph {
+        background: var(--bg-secondary);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 2rem;
+        margin-top: 2rem;
+        overflow-x: auto;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        transition: all 0.3s ease;
+        transform-style: preserve-3d;
+      }
+
+      .contribution-graph:hover {
+        transform: translateY(-5px) rotateX(2deg);
+        box-shadow:
+          0 20px 50px rgba(0, 0, 0, 0.5),
+          0 0 30px rgba(127, 255, 0, 0.2);
+      }
+
+      .graph-title {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 1.5rem;
+        color: var(--text-primary);
+        margin-bottom: 1.5rem;
+      }
+
+      .graph-container {
+        min-width: 600px;
+        overflow-x: auto;
+      }
+
+      .graph-grid {
+        display: grid;
+        grid-template-columns: repeat(52, 1fr);
+        gap: 5px;
+        margin-bottom: 1rem;
+      }
+
+      .graph-cell {
+        aspect-ratio: 1;
+        background: var(--bg-tertiary);
+        border-radius: 3px;
+        transition: all 0.3s ease;
+        min-width: 10px;
+        min-height: 10px;
+      }
+
+      .graph-cell.active {
+        background: var(--accent-lime);
+        box-shadow: 0 0 10px rgba(127, 255, 0, 0.5);
+      }
+
+      .graph-cell:hover {
+        transform: scale(1.2);
+        cursor: pointer;
+      }
+
+      .graph-legend {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+        margin-top: 1rem;
+      }
+
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .legend-box {
+        width: 15px;
+        height: 15px;
+        border-radius: 3px;
+      }
+
+      /* Footer */
+      footer {
+        text-align: center;
+        padding: 3rem 2rem;
+        background: var(--bg-secondary);
+        border-top: 1px solid var(--border);
+        font-family: "JetBrains Mono", monospace;
+      }
+
+      footer p {
+        color: var(--text-secondary);
+        margin-bottom: 1rem;
+      }
+
+      .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        font-size: 1.5rem;
+      }
+
+      .footer-links a {
+        color: var(--text-secondary);
+        transition: all 0.3s ease;
+      }
+
+      .footer-links a:hover {
+        color: var(--accent-cyan);
+        transform: translateY(-3px);
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .tech-grid {
+          grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+          gap: 1rem;
+        }
+
+        .contribution-graph {
+          padding: 1rem;
+        }
+
+        .graph-container {
+          min-width: 100%;
+        }
+
+        .graph-grid {
+          grid-template-columns: repeat(26, 1fr);
+          gap: 3px;
+        }
+
+        .graph-cell {
+          min-width: 8px;
+          min-height: 8px;
+        }
+
+        .graph-legend {
+          font-size: 0.75rem;
+          flex-wrap: wrap;
+        }
+      }
+
+      /* Scroll Animation */
+      .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="background-grid"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <h1 class="hero-title">HAPPY NEW YEAR 2026</h1>
+      <p class="hero-subtitle">// Developer Edition v2026.1.0</p>
+      <div class="version-badge">
+        <i class="fas fa-code"></i> STATUS: PRODUCTION READY
+      </div>
+
+      <!-- Terminal -->
+      <div class="terminal-container">
+        <div class="terminal-header">
+          <div class="terminal-dot dot-red"></div>
+          <div class="terminal-dot dot-yellow"></div>
+          <div class="terminal-dot dot-green"></div>
+          <div class="terminal-title">celebration.js</div>
+        </div>
+        <div class="terminal-body" id="terminal">
+          <!-- Content will be dynamically added -->
+        </div>
+      </div>
+
+      <button class="run-button" id="runBtn">
+        <i class="fas fa-play"></i> RUN CELEBRATION.EXE
+      </button>
+    </section>
+
+    <!-- Tech Ecosystem -->
+    <section class="fade-in">
+      <h2 class="section-title">// TECH_ECOSYSTEM_2026</h2>
+      <div class="tech-grid">
+        <div class="tech-item" data-tech="codeforces">
+          <svg viewBox="0 0 24 24" width="48" height="48" fill="currentColor">
+            <path
+              d="M4.5 7.5C5.328 7.5 6 8.172 6 9v10.5c0 .828-.672 1.5-1.5 1.5S3 20.328 3 19.5V9c0-.828.672-1.5 1.5-1.5zm6-3C11.328 4.5 12 5.172 12 6v13.5c0 .828-.672 1.5-1.5 1.5S9 20.328 9 19.5V6c0-.828.672-1.5 1.5-1.5zm6 0C17.328 4.5 18 5.172 18 6v13.5c0 .828-.672 1.5-1.5 1.5s-1.5-.672-1.5-1.5V6c0-.828.672-1.5 1.5-1.5zm6-3C23.328 1.5 24 2.172 24 3v16.5c0 .828-.672 1.5-1.5 1.5s-1.5-.672-1.5-1.5V3c0-.828.672-1.5 1.5-1.5z"
+            />
+          </svg>
+          <span>Codeforces</span>
+        </div>
+        <div class="tech-item" data-tech="leetcode">
+          <svg viewBox="0 0 24 24" width="48" height="48" fill="currentColor">
+            <path
+              d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-2.925-2.373-6.767-2.07-9.174.478L2.323 9.99a5.482 5.482 0 0 0-1.19 2.025 5.35 5.35 0 0 0-.125.513c-.077.372-.118.753-.118 1.145 0 1.462.587 2.813 1.654 3.814l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-2.925-2.373-6.767-2.07-9.174.478z"
+            />
+          </svg>
+          <span>LeetCode</span>
+        </div>
+        <div class="tech-item" data-tech="hackerrank">
+          <svg viewBox="0 0 24 24" width="48" height="48" fill="currentColor">
+            <path
+              d="M12 0c1.285 0 9.75 4.886 10.392 6 .645 1.115.645 10.885 0 12S13.287 24 12 24s-9.75-4.885-10.395-6c-.641-1.115-.641-10.885 0-12C2.25 4.886 10.715 0 12 0zm2.295 6.799c-.141 0-.258.115-.258.258v3.875H9.963V6.908c0-.141-.116-.258-.258-.258h-1.77c-.142 0-.258.115-.258.258V17.09c0 .143.116.258.258.258h1.77c.142 0 .258-.115.258-.258v-4.023h4.074v4.023c0 .143.116.258.258.258h1.77c.141 0 .257-.115.257-.258V6.908c0-.141-.116-.258-.257-.258h-1.77z"
+            />
+          </svg>
+          <span>HackerRank</span>
+        </div>
+        <div class="tech-item" data-tech="google">
+          <svg viewBox="0 0 24 24" width="48" height="48">
+            <path
+              fill="#4285F4"
+              d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+            />
+            <path
+              fill="#34A853"
+              d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+            />
+            <path
+              fill="#FBBC05"
+              d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+            />
+            <path
+              fill="#EA4335"
+              d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+            />
+          </svg>
+          <span>Google</span>
+        </div>
+        <div class="tech-item" data-tech="microsoft">
+          <svg viewBox="0 0 24 24" width="48" height="48">
+            <path fill="#F25022" d="M0 0h11.377v11.372H0z" />
+            <path fill="#00A4EF" d="M12.623 0H24v11.372H12.623z" />
+            <path fill="#7FBA00" d="M0 12.623h11.377V24H0z" />
+            <path fill="#FFB900" d="M12.623 12.623H24V24H12.623z" />
+          </svg>
+          <span>Microsoft</span>
+        </div>
+        <div class="tech-item" data-tech="meta">
+          <svg viewBox="0 0 24 24" width="48" height="48" fill="currentColor">
+            <path
+              d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
+            />
+          </svg>
+          <span>Meta</span>
+        </div>
+        <div class="tech-item" data-tech="apple">
+          <svg viewBox="0 0 24 24" width="48" height="48" fill="currentColor">
+            <path
+              d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"
+            />
+          </svg>
+          <span>Apple</span>
+        </div>
+        <div class="tech-item" data-tech="kaggle">
+          <svg viewBox="0 0 24 24" width="48" height="48" fill="currentColor">
+            <path
+              d="M18.825 23.859c-.022.092-.117.141-.281.141h-3.139c-.187 0-.351-.082-.492-.248l-5.178-6.589-1.448 1.374v5.111c0 .235-.117.352-.351.352H5.505c-.236 0-.354-.117-.354-.352V.353c0-.233.118-.353.354-.353h2.431c.234 0 .351.12.351.353v14.343l6.203-6.272c.165-.165.33-.246.495-.246h3.239c.144 0 .236.06.285.18.046.149.034.255-.036.315l-6.555 6.344 6.836 8.507c.095.104.117.208.07.358"
+            />
+          </svg>
+          <span>Kaggle</span>
+        </div>
+        <div class="tech-item" data-tech="pytorch">
+          <svg viewBox="0 0 24 24" width="48" height="48" fill="currentColor">
+            <path
+              d="M12.005 0L4.952 7.053a9.865 9.865 0 0 0 14.031 13.88l.025-.024.025.023a1.652 1.652 0 1 0 0-2.336l-.025-.023a6.905 6.905 0 1 1-9.793-9.707l.026-.024v-.002L12.005 6.07V0zm-.972 9.65a3.341 3.341 0 1 0-.003 6.683 3.341 3.341 0 0 0 .003-6.682z"
+            />
+          </svg>
+          <span>PyTorch</span>
+        </div>
+        <div class="tech-item" data-tech="tensorflow">
+          <svg viewBox="0 0 24 24" width="48" height="48" fill="currentColor">
+            <path
+              d="M1.292 5.856L11.54 0v24l-4.095-2.378V7.603l-6.168 3.564.015-5.31zm21.43 5.311l-.014-5.31L12.46 0v24l4.095-2.378V14.87l3.092 1.788-.018-4.618-3.074-1.756V7.603z"
+            />
+          </svg>
+          <span>TensorFlow</span>
+        </div>
+        <div class="tech-item" data-tech="pandas">
+          <svg viewBox="0 0 24 24" width="48" height="48" fill="currentColor">
+            <path
+              d="M16.922 0h2.623v18.104h-2.623zm-4.126 12.94h2.623v2.57h-2.623zm0-7.037h2.623v5.446h-2.623zm0 11.197h2.623v5.446h-2.623zM4.456 5.896h2.622V24H4.455zm4.213 2.559h2.623v2.57H8.67zm0 4.151h2.623v5.447H8.67zm0-11.187h2.623v5.446H8.67Z"
+            />
+          </svg>
+          <span>Pandas</span>
+        </div>
+        <div class="tech-item" data-tech="aws">
+          <svg viewBox="0 0 24 24" width="48" height="48" fill="currentColor">
+            <path
+              d="M6.763 10.036c0 .296.032.535.088.71.064.176.144.368.256.576.04.063.056.127.056.183 0 .08-.048.16-.152.24l-.503.335a.383.383 0 0 1-.208.072c-.08 0-.16-.04-.239-.112a2.47 2.47 0 0 1-.287-.375 6.18 6.18 0 0 1-.248-.471c-.622.734-1.405 1.101-2.347 1.101-.67 0-1.205-.191-1.596-.574-.391-.384-.59-.894-.59-1.533 0-.678.239-1.23.726-1.644.487-.415 1.133-.623 1.955-.623.272 0 .551.024.846.064.296.04.6.104.918.176v-.583c0-.607-.127-1.03-.375-1.277-.255-.248-.686-.367-1.3-.367-.28 0-.568.032-.863.104-.296.072-.583.16-.863.272a2.377 2.377 0 0 1-.28.104.488.488 0 0 1-.127.023c-.112 0-.168-.08-.168-.247v-.391c0-.128.016-.224.056-.28a.597.597 0 0 1 .224-.167c.279-.144.614-.264 1.005-.36C2.096.751 2.527.704 2.998.704c1.038 0 1.788.24 2.254.718.455.479.687 1.206.687 2.183v2.877zm-3.511 1.309c.271 0 .551-.048.846-.144.296-.096.558-.271.783-.51.16-.16.28-.335.36-.543.08-.209.12-.455.12-.735v-.36a6.933 6.933 0 0 0-.727-.136 7.365 7.365 0 0 0-.807-.048c-.575 0-.999.112-1.277.343-.279.232-.415.566-.415 1.005 0 .431.104.751.32.95.216.2.535.296.911.296zm6.24 1.349c-.144 0-.24-.024-.296-.08-.056-.048-.104-.16-.151-.311L7.098 2.367c-.048-.16-.072-.263-.072-.32 0-.128.064-.2.192-.2h.783c.151 0 .255.025.31.08.057.049.105.16.145.312l1.436 5.655 1.332-5.655c.032-.16.08-.264.136-.312a.549.549 0 0 1 .32-.08h.638c.152 0 .256.025.312.08.056.049.104.16.136.312l1.347 5.727 1.484-5.727c.04-.16.096-.264.144-.312a.549.549 0 0 1 .32-.08h.743c.128 0 .2.065.2.2 0 .04-.009.08-.017.128a1.137 1.137 0 0 1-.056.2l-2.064 9.935c-.048.16-.104.264-.151.312a.508.508 0 0 1-.296.08h-.687c-.152 0-.256-.024-.312-.08-.056-.056-.104-.16-.136-.31l-1.324-5.527-1.308 5.518c-.032.16-.08.264-.136.31-.056.057-.168.081-.312.081zm10.296.335c-.416 0-.831-.048-1.229-.144-.399-.096-.71-.2-.918-.32-.128-.08-.216-.168-.256-.24-.04-.072-.064-.151-.064-.223v-.407c0-.167.064-.247.183-.247.048 0 .096.008.144.024.048.016.12.048.2.08.271.12.566.215.878.279.319.064.63.096.95.096.502 0 .894-.088 1.165-.264a.86.86 0 0 0 .415-.758.777.777 0 0 0-.215-.559c-.144-.151-.415-.287-.807-.415l-1.157-.36c-.583-.183-1.014-.454-1.277-.813a1.902 1.902 0 0 1-.4-1.158c0-.335.072-.63.216-.886.144-.255.336-.479.575-.654.24-.184.51-.32.822-.415.312-.096.655-.136 1.02-.136.175 0 .359.008.535.032.183.024.35.056.518.088.16.04.312.08.455.127.144.048.256.096.336.144a.69.69 0 0 1 .24.2.43.43 0 0 1 .071.263v.375c0 .168-.064.256-.184.256-.064 0-.168-.024-.312-.08-.479-.215-1.022-.335-1.621-.335-.463 0-.823.072-1.07.231a.778.778 0 0 0-.375.695c0 .224.08.416.24.567.159.152.448.304.863.44l1.133.351c.576.184.99.44 1.237.767.247.327.367.702.367 1.117 0 .343-.072.655-.207.926-.144.272-.336.511-.583.703-.248.2-.543.343-.886.447-.36.111-.734.167-1.142.167zM21.698 16.207c-2.626 1.94-6.442 2.969-9.722 2.969-4.598 0-8.74-1.7-11.87-4.526-.247-.223-.024-.527.27-.351 3.384 1.963 7.559 3.153 11.877 3.153 2.914 0 6.114-.607 9.06-1.852.439-.2.814.287.385.607zM23.486 14.174c-.335-.431-2.222-.2-3.07-.104-.255.032-.295-.192-.064-.351 1.5-1.053 3.967-.75 4.254-.399.287.36-.08 2.838-1.493 4.023-.215.184-.423.088-.327-.151.319-.79 1.035-2.587.7-3.018z"
+            />
+          </svg>
+          <span>AWS</span>
+        </div>
+        <div class="tech-item" data-tech="docker">
+          <svg viewBox="0 0 24 24" width="48" height="48" fill="currentColor">
+            <path
+              d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.186.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.186.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.186.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338 0-.676.03-1.01.09-.808-2.602-2.558-3.91-5.103-3.91-1.706 0-3.045.576-3.771 1.614-.206.293-.348.62-.447.964a18.305 18.305 0 00-1.212-.09c-.572 0-1.015.123-1.33.369a1.24 1.24 0 00-.43.984c0 .338.117.686.354.944h.002a.186.186 0 00.185.185h.002l3.963-.001a.185.185 0 00.185-.186v-1.887a.186.186 0 00-.185-.186h-2.119v-.002l-.185.002h-.8a.185.185 0 00-.185-.185c.039-.338.117-.676.226-.995a18.3 18.3 0 011.015-.034c.32 0 .64.02.956.058-.021.123-.032.247-.032.373v1.887c0 .102.083.185.186.185h10.364c.103 0 .186-.083.186-.185v-1.887c0-.102-.083-.185-.186-.185h-2.119a.185.185 0 00-.185.185v1.888a.186.186 0 01-.186.185h-2.118a.186.186 0 01-.186-.185V9.006a.186.186 0 01.186-.186h2.118c.103 0 .186.084.186.186v1.887c0 .047.018.091.05.123l.052.062a.185.185 0 00.084.05h.002a.185.185 0 00.185-.185V9.056a.186.186 0 00-.186-.186h-2.118a.186.186 0 00-.186.186v1.887c0 .047.018.091.05.123l.052.062a.185.185 0 00.084.05h.002a.185.185 0 00.185-.185V9.056a.186.186 0 00-.186-.186h-2.118a.186.186 0 00-.186.186v1.887c0 .047.018.091.05.123l.052.062a.185.185 0 00.084.05h.002a.185.185 0 00.185-.185V9.056a.186.186 0 00-.186-.186h-2.118a.186.186 0 00-.186.186v1.887c0 .047.018.091.05.123l.052.062a.185.185 0 00.084.05h.002a.185.185 0 00.185-.185V9.056a.186.186 0 00-.186-.186h-2.118a.186.186 0 00-.186.186v1.887c0 .047.018.091.05.123l.052.062a.185.185 0 00.084.05h.002a.185.185 0 00.185-.185V9.056a.186.186 0 00-.186-.186h-2.118a.186.186 0 00-.186.186v1.887c0 .047.018.091.05.123l.052.062a.185.185 0 00.084.05h.002a.185.185 0 00.185-.185V9.056a.186.186 0 00-.186-.186h-2.118a.186.186 0 00-.186.186v1.887c0 .047.018.091.05.123l.052.062a.185.185 0 00.084.05h.002a.185.185 0 00.185-.185V9.056a.186.186 0 00-.186-.186h-2.118a.186.186 0 00-.186.186v1.887c0 .047.018.091.05.123l.052.062a.185.185 0 00.084.05h.002a.185.185 0 00.185-.185V9.056a.186.186 0 00-.186-.186H1.865a.186.186 0 00-.186.186v1.887c0 .047.018.091.05.123l.052.062a.185.185 0 00.084.05h.002a.185.185 0 00.185-.185V9.056a.186.186 0 00-.186-.186H.186A.186.186 0 000 9.056v1.887c0 .102.083.185.186.185h19.628a.186.186 0 00.186-.185V9.056a.186.186 0 00-.186-.186h-2.119a.186.186 0 00-.186.186v1.887c0 .047.018.091.05.123l.052.062a.185.185 0 00.084.05h.002a.185.185 0 00.185-.185V9.056a.186.186 0 00-.186-.186h-2.119a.186.186 0 00-.186.186v1.887c0 .047.018.091.05.123l.052.062a.185.185 0 00.084.05h.002a.185.185 0 00.185-.185V9.056a.186.186 0 00-.186-.186h-2.119a.186.186 0 00-.186.186v1.887c0 .047.018.091.05.123l.052.062a.185.185 0 00.084.05h.002a.185.185 0 00.185-.185V9.056a.186.186 0 00-.186-.186h-2.119a.186.186 0 00-.186.186v1.887c0 .047.018.091.05.123l.052.062a.185.185 0 00.084.05h.002a.185.185 0 00.185-.185V9.056a.186.186 0 00-.186-.186h-2.119a.186.186 0 00-.186.186v1.887c0 .047.018.091.05.123l.052.062a.185.185 0 00.084.05h.002a.185.185 0 00.185-.185V9.056a.186.186 0 00-.186-.186h-2.119a.186.186 0 00-.186.186v1.887c0 .047.018.091.05.123l.052.062a.185.185 0 00.084.05h.002a.185.185 0 00.185-.185V9.056a.186.186 0 00-.186-.186h-2.119a.186.186 0 00-.186.186v1.887c0 .047.018.091.05.123l.052.062a.185.185 0 00.084.05h.002a.185.185 0 00.185-.185V9.056a.186.186 0 00-.186-.186H8.1a.186.186 0 00-.186.186v1.887c0 .047.018.091.05.123l.052.062a.185.185 0 00.084.05h.002a.185.185 0 00.185-.185V9.056a.186.186 0 00-.186-.186H5.983a.186.186 0 00-.186.186v1.887c0 .047.018.091.05.123l.052.062a.185.185 0 00.084.05h.002a.185.185 0 00.185-.185V9.056a.186.186 0 00-.186-.186H3.865a.186.186 0 00-.186.186v1.887c0 .047.018.091.05.123l.052.062a.185.185 0 00.084.05h.002a.185.185 0 00.185-.185V9.056a.186.186 0 00-.186-.186H1.747a.186.186 0 00-.186.186v1.887c0 .047.018.091.05.123l.052.062a.185.185 0 00.084.05h.002a.185.185 0 00.185-.185V9.056a.186.186 0 00-.186-.186H.186A.186.186 0 000 9.056v1.887c0 .102.083.185.186.185h1.561c.103 0 .186-.083.186-.185V9.056a.186.186 0 00-.186-.186h-.186z"
+            />
+          </svg>
+          <span>Docker</span>
+        </div>
+        <div class="tech-item" data-tech="kubernetes">
+          <svg viewBox="0 0 24 24" width="48" height="48" fill="currentColor">
+            <path
+              d="M10.204 14.35l.007.01-.999 2.413a5.171 5.171 0 0 1-2.075-2.597l2.578-.437.004.005a.44.44 0 0 1 .484.606zm-.833-2.129a.44.44 0 0 0 .173-.756l.002-.011-1.964-1.577A5.2 5.2 0 0 0 6.806 11.4l2.511 1.015.002-.003a.44.44 0 0 0 .052-.02zm2.803-2.584a.44.44 0 0 0 .674-.54l.008-.006-1.034-2.43a5.163 5.163 0 0 0-2.566 2.61l2.459 1.119.008-.008a.44.44 0 0 0 .451-.745zm1.575 1.633a.44.44 0 0 0-.35-.944l-.002-.01-2.619-.065a5.188 5.188 0 0 0 .053-2.885l2.482-.908.003.007a.44.44 0 0 0 .433.787zm.955 1.538a.44.44 0 0 0-.803-.314l-.005-.005-1.591 2.077a5.196 5.196 0 0 0 2.834-.991l-.43-2.618-.004.002a.44.44 0 0 0-.001-.151zm-.93 2.317a.44.44 0 0 0 .722-.065l.009.001.781 2.499a5.201 5.201 0 0 0 1.905-2.953l-2.64-.47-.007.007a.44.44 0 0 0-.77-.019zM9.174 7.88a.44.44 0 0 0 .055-.708l.007-.007-2.034-1.595a5.193 5.193 0 0 0-1.285 3.397l2.636.211.003-.007a.44.44 0 0 0 .618-.291zm12.01 4.203a.44.44 0 0 0-.354-.941l.003-.01-2.617-.063a5.195 5.195 0 0 0 .053-2.885l2.481-.907.003.008a.44.44 0 0 0 .431.788zm-8.573 2.183l.006.01-.998 2.414a5.169 5.169 0 0 1-2.076-2.597l2.578-.437.003.004a.44.44 0 0 1 .487.606zm8.18-4.194a.44.44 0 0 0-.805-.313l-.005-.005-1.592 2.077a5.19 5.19 0 0 0 2.835-.99l-.43-2.62-.003.003a.44.44 0 0 0 0-.152zm-8.146-.123a.44.44 0 0 0 .173-.756l.003-.011-1.964-1.577a5.195 5.195 0 0 0-.777 1.523l2.51 1.016.002-.004a.44.44 0 0 0 .053-.02zm2.803-2.584a.44.44 0 0 0 .673-.54l.008-.006-1.034-2.43a5.165 5.165 0 0 0-2.565 2.61l2.459 1.12.007-.009a.44.44 0 0 0 .452-.745zm1.575 1.634a.44.44 0 0 0-.35-.944l-.002-.01-2.619-.065a5.188 5.188 0 0 0 .053-2.885l2.482-.908.003.007a.44.44 0 0 0 .433.787zm.955 1.537a.44.44 0 0 0-.803-.313l-.005-.005-1.591 2.076a5.197 5.197 0 0 0 2.834-.99l-.43-2.62-.004.003a.44.44 0 0 0-.001-.151zm-.93 2.316a.44.44 0 0 0 .722-.065l.01.001.78 2.5a5.201 5.201 0 0 0 1.906-2.954l-2.64-.47-.008.008a.44.44 0 0 0-.77-.02zM9.865 7.753a.44.44 0 0 0 .055-.708l.007-.007L7.893 5.443a5.194 5.194 0 0 0-1.285 3.397l2.636.211.003-.007a.44.44 0 0 0 .618-.291z"
+            />
+          </svg>
+          <span>Kubernetes</span>
+        </div>
+        <div class="tech-item" data-tech="github">
+          <svg viewBox="0 0 24 24" width="48" height="48" fill="currentColor">
+            <path
+              d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+            />
+          </svg>
+          <span>GitHub</span>
+        </div>
+        <div class="tech-item" data-tech="python">
+          <svg viewBox="0 0 24 24" width="48" height="48">
+            <path
+              fill="#3776AB"
+              d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"
+            />
+          </svg>
+          <span>Python</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Year in Review (GitHub Style) -->
+    <section class="fade-in">
+      <h2 class="section-title">// 2026_COMMITMENT_GRAPH</h2>
+      <div class="contribution-graph">
+        <div class="graph-title">
+          <i class="fas fa-calendar-check"></i> 365 days of dedication ahead
+        </div>
+        <div class="graph-container">
+          <div class="graph-grid" id="contributionGrid">
+            <!-- Generated by JavaScript -->
+          </div>
+        </div>
+        <div class="graph-legend">
+          <span>Less</span>
+          <div class="legend-item">
+            <div
+              class="legend-box"
+              style="background: var(--bg-tertiary)"
+            ></div>
+          </div>
+          <div class="legend-item">
+            <div
+              class="legend-box"
+              style="background: rgba(127, 255, 0, 0.3)"
+            ></div>
+          </div>
+          <div class="legend-item">
+            <div
+              class="legend-box"
+              style="background: rgba(127, 255, 0, 0.6)"
+            ></div>
+          </div>
+          <div class="legend-item">
+            <div
+              class="legend-box"
+              style="background: var(--accent-lime)"
+            ></div>
+          </div>
+          <span>More</span>
+        </div>
+        <p
+          style="
+            text-align: center;
+            color: var(--accent-lime);
+            font-weight: 600;
+            margin-top: 1rem;
+          "
+        >
+          TARGET: 100% Commitment Rate
+        </p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>
+        Made with <span style="color: var(--accent-magenta)">❤</span> by
+        developers, for developers
+      </p>
+      <div class="footer-links">
+        <a href="#"><i class="fab fa-github"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fas fa-code"></i></a>
+      </div>
+      <p style="margin-top: 1rem; font-size: 0.8rem">
+        © 2026 // const year = new Date().getFullYear();
+      </p>
+    </footer>
+
+    <!-- Fireworks Canvas -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- Celebration Overlay -->
+    <div id="celebration-overlay" style="display: none">
+      <div class="celebration-content">
+        <div class="celebration-message" id="celebrationMessage">
+          <h1 class="celebration-title">🎉 HAPPY NEW YEAR 2026! 🎉</h1>
+          <p class="celebration-subtitle">Let's Build Amazing Things!</p>
+          <div class="celebration-stats">
+            <div class="stat-item">
+              <div class="stat-number" id="stat1">0</div>
+              <div class="stat-label">Commits Ahead</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" id="stat2">0</div>
+              <div class="stat-label">Projects to Ship</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" id="stat3">0</div>
+              <div class="stat-label">Lines of Code</div>
+            </div>
+          </div>
+          <div class="celebration-quote">
+            <p id="quoteText">
+              "First, solve the problem. Then, write the code."
+            </p>
+            <span id="quoteAuthor">- John Johnson</span>
+          </div>
+        </div>
+      </div>
+      <!-- Sound Wave Visualization -->
+      <div class="sound-wave" id="soundWave">
+        <div class="sound-bar"></div>
+        <div class="sound-bar"></div>
+        <div class="sound-bar"></div>
+        <div class="sound-bar"></div>
+        <div class="sound-bar"></div>
+        <div class="sound-bar"></div>
+        <div class="sound-bar"></div>
+        <div class="sound-bar"></div>
+      </div>
+    </div>
+
+    <style>
+      #celebration-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(13, 17, 23, 0.95);
+        z-index: 10000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: fadeIn 0.5s ease-in;
+      }
+
+      .celebration-content {
+        text-align: center;
+        max-width: 900px;
+        padding: 2rem;
+      }
+
+      .celebration-title {
+        font-family: "JetBrains Mono", monospace;
+        font-size: clamp(2rem, 6vw, 4rem);
+        background: linear-gradient(
+          135deg,
+          var(--accent-cyan),
+          var(--accent-magenta),
+          var(--accent-lime)
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: titlePulse 2s ease-in-out infinite;
+        margin-bottom: 1rem;
+      }
+
+      @keyframes titlePulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      .celebration-subtitle {
+        font-family: "Poppins", sans-serif;
+        font-size: clamp(1.2rem, 3vw, 2rem);
+        color: var(--text-primary);
+        margin-bottom: 3rem;
+        animation: slideInUp 1s ease-out;
+      }
+
+      .celebration-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+      }
+
+      .stat-item {
+        background: var(--bg-secondary);
+        border: 2px solid var(--border);
+        border-radius: 12px;
+        padding: 1.5rem;
+        animation: popIn 0.6s ease-out backwards;
+        transform-style: preserve-3d;
+        transition: all 0.3s ease;
+      }
+
+      .stat-item:nth-child(1) {
+        animation-delay: 0.2s;
+      }
+      .stat-item:nth-child(2) {
+        animation-delay: 0.4s;
+      }
+      .stat-item:nth-child(3) {
+        animation-delay: 0.6s;
+      }
+
+      .stat-item:hover {
+        transform: translateY(-10px) rotateX(10deg);
+        border-color: var(--accent-cyan);
+        box-shadow: 0 20px 40px rgba(0, 217, 255, 0.4);
+      }
+
+      @keyframes popIn {
+        0% {
+          transform: scale(0) rotateZ(-180deg);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1) rotateZ(0);
+          opacity: 1;
+        }
+      }
+
+      .stat-number {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 3rem;
+        font-weight: 700;
+        background: linear-gradient(
+          135deg,
+          var(--accent-cyan),
+          var(--accent-lime)
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 0.5rem;
+      }
+
+      .stat-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+      }
+
+      .celebration-quote {
+        background: var(--bg-secondary);
+        border-left: 4px solid var(--accent-magenta);
+        border-radius: 8px;
+        padding: 2rem;
+        margin-top: 2rem;
+        animation: slideInLeft 1s ease-out 0.8s backwards;
+      }
+
+      @keyframes slideInLeft {
+        from {
+          transform: translateX(-100px);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+
+      .celebration-quote p {
+        font-size: 1.2rem;
+        color: var(--text-primary);
+        font-style: italic;
+        margin-bottom: 0.5rem;
+      }
+
+      .celebration-quote span {
+        font-family: "JetBrains Mono", monospace;
+        color: var(--accent-magenta);
+        font-size: 0.9rem;
+      }
+
+      .confetti {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        background: var(--accent-cyan);
+        position: absolute;
+        animation: confettiFall 3s linear forwards;
+      }
+
+      @keyframes confettiFall {
+        to {
+          transform: translateY(100vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      /* Sound wave visualization */
+      .sound-wave {
+        position: fixed;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 5px;
+        align-items: flex-end;
+        height: 80px;
+        z-index: 10001;
+      }
+
+      .sound-bar {
+        width: 8px;
+        background: linear-gradient(
+          to top,
+          var(--accent-cyan),
+          var(--accent-magenta)
+        );
+        border-radius: 4px;
+        animation: soundWave 0.6s ease-in-out infinite alternate;
+      }
+
+      .sound-bar:nth-child(1) {
+        animation-delay: 0s;
+      }
+      .sound-bar:nth-child(2) {
+        animation-delay: 0.1s;
+      }
+      .sound-bar:nth-child(3) {
+        animation-delay: 0.2s;
+      }
+      .sound-bar:nth-child(4) {
+        animation-delay: 0.3s;
+      }
+      .sound-bar:nth-child(5) {
+        animation-delay: 0.4s;
+      }
+      .sound-bar:nth-child(6) {
+        animation-delay: 0.3s;
+      }
+      .sound-bar:nth-child(7) {
+        animation-delay: 0.2s;
+      }
+      .sound-bar:nth-child(8) {
+        animation-delay: 0.1s;
+      }
+
+      @keyframes soundWave {
+        0% {
+          height: 20px;
+        }
+        100% {
+          height: 80px;
+        }
+      }
+
+      /* Floating particles background */
+      .floating-particle {
+        position: fixed;
+        width: 4px;
+        height: 4px;
+        background: var(--accent-cyan);
+        border-radius: 50%;
+        pointer-events: none;
+        animation: float 4s ease-in-out infinite;
+        z-index: 9998;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0) translateX(0);
+          opacity: 0.5;
+        }
+        50% {
+          transform: translateY(-30px) translateX(20px);
+          opacity: 1;
+        }
+      }
+    </style>
+
+    <script>
+      // Terminal Typing Effect
+      const terminal = document.getElementById("terminal");
+      const terminalLines = [
+        { type: "comment", text: "// Initialize celebration sequence" },
+        { type: "code", text: "const year = 2026;" },
+        {
+          type: "code",
+          text: 'const devs = ["coders", "data scientists", "engineers"];',
+        },
+        { type: "code", text: "" },
+        { type: "code", text: "function celebrate() {" },
+        {
+          type: "code",
+          text: '  console.log("🎉 Happy New Year " + year + "!");',
+        },
+        {
+          type: "code",
+          text: '  console.log("Time to commit to greatness...");',
+        },
+        {
+          type: "code",
+          text: '  return "Success: Ready to build amazing things!";',
+        },
+        { type: "code", text: "}" },
+        { type: "code", text: "" },
+        { type: "code", text: "celebrate();" },
+        { type: "output", text: '> "🎉 Happy New Year 2026!"' },
+        { type: "output", text: '> "Time to commit to greatness..."' },
+        { type: "output", text: '> "Success: Ready to build amazing things!"' },
+      ];
+
+      function typeTerminal() {
+        terminalLines.forEach((line, index) => {
+          setTimeout(() => {
+            const lineDiv = document.createElement("div");
+            lineDiv.className = "terminal-line";
+            lineDiv.style.animationDelay = `${index * 0.1}s`;
+
+            if (line.type === "comment") {
+              lineDiv.innerHTML = `<span class="terminal-comment">${line.text}</span>`;
+            } else if (line.type === "output") {
+              lineDiv.innerHTML = `<span class="terminal-string">${line.text}</span>`;
+            } else {
+              lineDiv.textContent = line.text;
+            }
+
+            terminal.appendChild(lineDiv);
+
+            // Add cursor at the end
+            if (index === terminalLines.length - 1) {
+              setTimeout(() => {
+                const cursor = document.createElement("span");
+                cursor.className = "terminal-cursor";
+                terminal.appendChild(cursor);
+              }, 500);
+            }
+          }, index * 200);
+        });
+      }
+
+      typeTerminal();
+
+      // Contribution Graph Generation
+      const contributionGrid = document.getElementById("contributionGrid");
+      for (let i = 0; i < 364; i++) {
+        const cell = document.createElement("div");
+        cell.className = "graph-cell";
+
+        // Make most cells active for "100% commitment"
+        if (Math.random() > 0.1) {
+          cell.classList.add("active");
+          cell.style.animationDelay = `${i * 0.005}s`;
+        }
+
+        contributionGrid.appendChild(cell);
+      }
+
+      // Fireworks Canvas
+      const canvas = document.getElementById("fireworks-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      let particles = [];
+
+      class Particle {
+        constructor(x, y, color) {
+          this.x = x;
+          this.y = y;
+          this.color = color;
+          this.velocity = {
+            x: (Math.random() - 0.5) * 8,
+            y: (Math.random() - 0.5) * 8,
+          };
+          this.alpha = 1;
+          this.decay = Math.random() * 0.02 + 0.01;
+          this.size = Math.random() * 3 + 2;
+        }
+
+        update() {
+          this.velocity.y += 0.1;
+          this.x += this.velocity.x;
+          this.y += this.velocity.y;
+          this.alpha -= this.decay;
+        }
+
+        draw() {
+          ctx.save();
+          ctx.globalAlpha = this.alpha;
+          ctx.fillStyle = this.color;
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      function createFirework(x, y) {
+        const colors = ["#00d9ff", "#ff00ff", "#7fff00", "#bd93f9", "#ffff00"];
+        const particleCount = 50;
+
+        for (let i = 0; i < particleCount; i++) {
+          const color = colors[Math.floor(Math.random() * colors.length)];
+          particles.push(new Particle(x, y, color));
+        }
+      }
+
+      function animate() {
+        ctx.fillStyle = "rgba(13, 17, 23, 0.1)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        particles.forEach((particle, index) => {
+          if (particle.alpha <= 0) {
+            particles.splice(index, 1);
+          } else {
+            particle.update();
+            particle.draw();
+          }
+        });
+
+        requestAnimationFrame(animate);
+      }
+
+      // Run Button Click Handler
+      const runBtn = document.getElementById("runBtn");
+      const celebrationOverlay = document.getElementById("celebration-overlay");
+      let isRunning = false;
+
+      // Confetti function
+      function createConfetti() {
+        const colors = [
+          "#00d9ff",
+          "#ff00ff",
+          "#7fff00",
+          "#bd93f9",
+          "#ffff00",
+          "#ff6b6b",
+        ];
+        const confettiCount = 100;
+
+        for (let i = 0; i < confettiCount; i++) {
+          setTimeout(() => {
+            const confetti = document.createElement("div");
+            confetti.className = "confetti";
+            confetti.style.left = Math.random() * 100 + "%";
+            confetti.style.top = "-10px";
+            confetti.style.background =
+              colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.width = Math.random() * 10 + 5 + "px";
+            confetti.style.height = Math.random() * 10 + 5 + "px";
+            confetti.style.animationDuration = Math.random() * 2 + 2 + "s";
+            confetti.style.animationDelay = Math.random() + "s";
+
+            celebrationOverlay.appendChild(confetti);
+
+            setTimeout(() => confetti.remove(), 4000);
+          }, i * 30);
+        }
+      }
+
+      // Floating particles
+      function createFloatingParticles() {
+        const colors = ["#00d9ff", "#ff00ff", "#7fff00"];
+        for (let i = 0; i < 20; i++) {
+          const particle = document.createElement("div");
+          particle.className = "floating-particle";
+          particle.style.left = Math.random() * 100 + "%";
+          particle.style.top = Math.random() * 100 + "%";
+          particle.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+          particle.style.animationDelay = Math.random() * 2 + "s";
+          particle.style.animationDuration = Math.random() * 3 + 3 + "s";
+
+          celebrationOverlay.appendChild(particle);
+        }
+      }
+
+      // Animated counter
+      function animateCounter(element, target, duration = 2000) {
+        let start = 0;
+        const increment = target / (duration / 16);
+        const timer = setInterval(() => {
+          start += increment;
+          if (start >= target) {
+            element.textContent = target.toLocaleString();
+            clearInterval(timer);
+          } else {
+            element.textContent = Math.floor(start).toLocaleString();
+          }
+        }, 16);
+      }
+
+      // Developer quotes
+      const quotes = [
+        {
+          text: "First, solve the problem. Then, write the code.",
+          author: "John Johnson",
+        },
+        {
+          text: "Code is like humor. When you have to explain it, it's bad.",
+          author: "Cory House",
+        },
+        {
+          text: "Make it work, make it right, make it fast.",
+          author: "Kent Beck",
+        },
+        {
+          text: "Any fool can write code that a computer can understand. Good programmers write code that humans can understand.",
+          author: "Martin Fowler",
+        },
+        {
+          text: "The best error message is the one that never shows up.",
+          author: "Thomas Fuchs",
+        },
+        { text: "Talk is cheap. Show me the code.", author: "Linus Torvalds" },
+      ];
+
+      function showRandomQuote() {
+        const quote = quotes[Math.floor(Math.random() * quotes.length)];
+        document.getElementById("quoteText").textContent = `"${quote.text}"`;
+        document.getElementById("quoteAuthor").textContent =
+          `- ${quote.author}`;
+      }
+
+      runBtn.addEventListener("click", () => {
+        if (isRunning) return;
+
+        isRunning = true;
+        canvas.style.display = "block";
+        celebrationOverlay.style.display = "flex";
+
+        // Show random quote
+        showRandomQuote();
+
+        // Animate counters
+        animateCounter(document.getElementById("stat1"), 365);
+        animateCounter(document.getElementById("stat2"), 50);
+        animateCounter(document.getElementById("stat3"), 100000);
+
+        // Create confetti and floating particles
+        createConfetti();
+        createFloatingParticles();
+
+        // Keep creating confetti
+        const confettiInterval = setInterval(createConfetti, 2000);
+
+        // Launch fireworks
+        let count = 0;
+        const interval = setInterval(() => {
+          const x = Math.random() * canvas.width;
+          const y = Math.random() * (canvas.height * 0.6);
+          createFirework(x, y);
+
+          count++;
+          if (count >= 25) {
+            clearInterval(interval);
+            clearInterval(confettiInterval);
+            setTimeout(() => {
+              canvas.style.display = "none";
+              celebrationOverlay.style.display = "none";
+              particles = [];
+              // Remove all confetti and floating particles
+              document
+                .querySelectorAll(".confetti, .floating-particle")
+                .forEach((el) => el.remove());
+              isRunning = false;
+              // Reset counters
+              document.getElementById("stat1").textContent = "0";
+              document.getElementById("stat2").textContent = "0";
+              document.getElementById("stat3").textContent = "0";
+            }, 3000);
+          }
+        }, 250);
+
+        animate();
+      });
+
+      // Scroll Animation
+      const fadeElements = document.querySelectorAll(".fade-in");
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+
+      fadeElements.forEach((el) => observer.observe(el));
+
+      // Resize Handler
+      window.addEventListener("resize", () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      });
+
+      // Tech Item Click Effect
+      document.querySelectorAll(".tech-item").forEach((item) => {
+        item.addEventListener("click", function () {
+          this.style.transform = "scale(0.95)";
+          setTimeout(() => {
+            this.style.transform = "";
+          }, 100);
+        });
+      });
+    </script>
+  </body>
+</html>
